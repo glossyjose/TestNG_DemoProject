@@ -35,8 +35,7 @@ public class LoginClass extends Base{
 		
 		WebElement alertbox=driver.findElement(By.xpath("//div[contains(@class,'alert-danger')]"));
 		
-	
-		
+			
 		String alerttext=alertbox.getText();
 		
 		if (alerttext.contains("Invalid Username/Password")) {

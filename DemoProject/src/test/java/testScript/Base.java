@@ -10,7 +10,7 @@ public class Base {
 	@BeforeMethod
 	public void browserInitialization() {
 		driver=new ChromeDriver();
-		driver.get("https://selenium.qabible.in/index.php");
+		driver.get("https://groceryapp.uniqassosiates.com/admin/login");
 		driver.manage().window().maximize();
 		
 	}
