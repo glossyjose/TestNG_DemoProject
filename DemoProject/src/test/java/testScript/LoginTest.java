@@ -12,7 +12,7 @@ import utilities.ExcelUtility;
 
 public class LoginTest extends Base{
 	HomePage homepage;
-	@Test(priority=1, groups= {"regression"}, retryAnalyzer = retry.Retry.class)
+	@Test(priority=1, groups= {"regression"})
 	public void verifyTheUserIsAbleToLoginUsingValidCredentials() throws IOException 
 	{
 		//String userNameValue="admin";

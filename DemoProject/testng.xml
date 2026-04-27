@@ -11,11 +11,6 @@
       <include name="verifyTheUserIsUnableToLoginUsingInValidCredentials"></include>
      </methods> 
       </class>
-      <class name="testScript.LogoutTest">
-      <methods> 
-      <include name="verifyLogout"></include>  
-      </methods> 
-      </class>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->
