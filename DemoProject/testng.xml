@@ -11,6 +11,9 @@
       <include name="verifyTheUserIsUnableToLoginUsingInValidCredentials"></include>
      </methods> 
       </class>
+      <class name="testScript.ManageNewsTest"></class>
+      <class name="testScript.HomeTest"></class>
+      
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->

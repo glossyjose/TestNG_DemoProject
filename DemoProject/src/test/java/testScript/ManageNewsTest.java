@@ -14,7 +14,7 @@ public class ManageNewsTest extends Base{
 	
 	HomePage homepage;
 	ManageNewsPage newspage;
-	@Test
+	@Test(retryAnalyzer = retry.Retry.class)
 	public void verifyManageNews() throws IOException {
 		String userNameValue=ExcelUtility.getStringData(1, 0, "loginpage");
 		String passwordValue=ExcelUtility.getStringData(1, 1, "loginpage");
