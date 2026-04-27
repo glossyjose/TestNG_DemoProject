@@ -3,14 +3,18 @@ package testScript;
 import java.io.IOException;
 
 import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import pages.HomePage;
 import pages.LoginPage;
 import utilities.ExcelUtility;
 
 public class LoginTest extends Base{
-	@Test
-	public void verifyTheUserIsAbleToLoginUsingValidCredentials() throws IOException {
+	HomePage homepage;
+	@Test(priority=1, groups= {"regression"}, retryAnalyzer = retry.Retry.class)
+	public void verifyTheUserIsAbleToLoginUsingValidCredentials() throws IOException 
+	{
 		//String userNameValue="admin";
 		//String passwordValue="admin";
 		
@@ -18,12 +22,16 @@ public class LoginTest extends Base{
 		String passwordValue=ExcelUtility.getStringData(1, 1, "loginpage");
 		
 		LoginPage loginpage=new LoginPage(driver); 
-		loginpage.enterUserName(userNameValue);
-		loginpage.enterPassword(passwordValue);
-		loginpage.clickOnSignInBtn();
+		loginpage.enterUserName(userNameValue).enterPassword(passwordValue); //this can be called in the same line because it is 
+		//loginpage.enterPassword(passwordValue);
+		homepage=loginpage.clickOnSignInBtn();
+		
+		boolean homepage=loginpage.isHomePageDisplayed();
+		Assert.assertTrue(homepage); //testcase will be failed when assert class returns false
 	}
-	@Test
-	public void verifyTheUserIsUnableToLoginUsingWrongPassword() throws IOException {
+	@Test(priority=2)
+	public void verifyTheUserIsUnableToLoginUsingWrongPassword() throws IOException 
+	{
 		//String userNameValue="admin";
 		//String passwordValue="wrong";
 		
@@ -34,9 +42,13 @@ public class LoginTest extends Base{
 		loginpage.enterUserName(userNameValue);
 		loginpage.enterPassword(passwordValue);
 		loginpage.clickOnSignInBtn();
+		
+		boolean alertmsg=loginpage.isAlertMessageDisplayed();
+		Assert.assertTrue(alertmsg);
 	}
-	@Test
-	public void verifyTheUserIsUnableToLoginUsingWrongUserName() throws IOException {
+	@Test(priority=3)
+	public void verifyTheUserIsUnableToLoginUsingWrongUserName() throws IOException 
+	{
 		//String userNamevalue="wrong";
 		//String passwordvalue="admin";
 		
@@ -47,9 +59,13 @@ public class LoginTest extends Base{
 		loginpage.enterUserName(userNamevalue);
 		loginpage.enterPassword(passwordvalue);
 		loginpage.clickOnSignInBtn();
+		
+		boolean alertmsg=loginpage.isAlertMessageDisplayed();
+		Assert.assertTrue(alertmsg);
 	}
-	@Test
-	public void verifyTheUserIsUnableToLoginUsingInValidCredentials() throws IOException {
+	@Test(priority=4)
+	public void verifyTheUserIsUnableToLoginUsingInValidCredentials() throws IOException 
+	{
 		//String userNamevalue="wrong";
 		//String passwordvalue="wrong";
 		
@@ -60,5 +76,8 @@ public class LoginTest extends Base{
 		loginpage.enterUserName(userNamevalue);
 		loginpage.enterPassword(passwordvalue);
 		loginpage.clickOnSignInBtn();
+		
+		boolean alertmsg=loginpage.isAlertMessageDisplayed();
+		Assert.assertTrue(alertmsg);
 	}
 }
